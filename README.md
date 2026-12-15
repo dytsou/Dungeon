@@ -44,7 +44,18 @@ make clean
 
 ### Web Version
 
-Requires [Emscripten](https://emscripten.org) (`brew install emscripten`).
+Requires [Emscripten](https://emscripten.org):
+
+- **macOS**: `brew install emscripten`
+- **Linux**:
+  ```bash
+  git clone https://github.com/emscripten-core/emsdk.git ~/emsdk
+  cd ~/emsdk && ./emsdk install latest && ./emsdk activate latest
+  source ~/emsdk/emsdk_env.sh
+  ```
+- **Windows**: use WSL and follow the Linux steps. Alternatively, install emsdk from PowerShell (`emsdk install latest`, `emsdk activate latest`, then `emsdk_env.bat`) and run `make` from Git Bash with `make` installed.
+
+Then build and serve the page:
 
 ```bash
 make web
@@ -55,7 +66,11 @@ Then open http://localhost:8000. Progress is saved in the browser's localStorage
 
 ### Formatting and Linting
 
-Requires `clang-format` and `clang-tidy` (`brew install clang-format llvm`; add `/opt/homebrew/opt/llvm/bin` to `PATH` for `clang-tidy`).
+Requires `clang-format` and `clang-tidy`:
+
+- **macOS**: `brew install clang-format llvm` (add `/opt/homebrew/opt/llvm/bin` to `PATH` for `clang-tidy`)
+- **Linux**: `sudo apt install clang-format clang-tidy`
+- **Windows**: `winget install LLVM.LLVM`, or use WSL and follow the Linux steps
 
 ```bash
 make format

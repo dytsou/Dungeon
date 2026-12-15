@@ -1,44 +1,66 @@
 (() => {
   const SAVE_KEY = "dungeon-save-v1";
-  const MODIFIER_KEYS = new Set(["Shift", "Control", "Alt", "Meta", "CapsLock"]);
+  const MODIFIER_KEYS = new Set(["Shift", "Control", "Alt", "Meta", "CapsLock", "Dead"]);
 
   const screen = document.getElementById("screen");
-  const form = document.getElementById("form");
-  const input = document.getElementById("input");
+  const out = document.getElementById("out");
+  const typed = document.getElementById("typed");
+  const caret = document.getElementById("caret");
+  const sink = document.getElementById("sink");
   const restartButton = document.getElementById("restart");
 
+  // { mode: "line" | "key", resolve } while the game waits for input, otherwise null.
   let pending = null;
 
-  function append(text) {
-    screen.append(document.createTextNode(text));
+  function scrollToEnd() {
     screen.scrollTop = screen.scrollHeight;
+  }
+
+  function append(text) {
+    out.append(text);
+    scrollToEnd();
   }
 
   function waitFor(mode, resolve) {
     pending = { mode, resolve };
-    input.disabled = mode === "key";
-    input.placeholder = mode === "key" ? "Press any key..." : "";
-    if (mode === "line") input.focus();
+    sink.value = "";
+    typed.textContent = "";
+    caret.hidden = false;
+    sink.focus();
   }
 
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    if (!pending || pending.mode !== "line") return;
-    const text = input.value;
-    input.value = "";
-    input.disabled = true;
-    append(text + "\n");
+  function finish(value) {
     const { resolve } = pending;
     pending = null;
-    resolve(text);
+    caret.hidden = true;
+    typed.textContent = "";
+    resolve(value);
+  }
+
+  sink.addEventListener("input", () => {
+    typed.textContent = sink.value;
+    scrollToEnd();
   });
 
-  window.addEventListener("keydown", (event) => {
-    if (!pending || pending.mode !== "key" || MODIFIER_KEYS.has(event.key)) return;
-    event.preventDefault();
-    const { resolve } = pending;
-    pending = null;
-    resolve(event.key);
+  sink.addEventListener("keydown", (event) => {
+    if (!pending || event.isComposing || event.keyCode === 229) return;
+    if (pending.mode === "key") {
+      if (MODIFIER_KEYS.has(event.key)) return;
+      event.preventDefault();
+      finish(event.key);
+      return;
+    }
+    if (event.key === "Enter") {
+      event.preventDefault();
+      const text = sink.value.replace(/\n/g, "");
+      sink.value = "";
+      append(text + "\n");
+      finish(text);
+    }
+  });
+
+  document.addEventListener("click", (event) => {
+    if (pending && !restartButton.contains(event.target)) sink.focus();
   });
 
   restartButton.addEventListener("click", () => {
@@ -51,7 +73,7 @@
   const Module = {
     onOutput: append,
     onClear() {
-      screen.textContent = "";
+      out.textContent = "";
     },
     readLine: () => new Promise((resolve) => waitFor("line", resolve)),
     readKey: () => new Promise((resolve) => waitFor("key", resolve)),
