@@ -8,7 +8,7 @@ CFLAGS = -Wall -Wextra -std=c++11
 SRCS = $(wildcard src/*.cpp)
 
 # Specify the object files directory
-OBJ_DIR = obj
+OBJ_DIR = build/obj
 
 # Specify the object files
 OBJS = $(patsubst src/%.cpp,$(OBJ_DIR)/%.o,$(SRCS))
@@ -21,7 +21,7 @@ all: $(TARGET)
 
 # Create the object files directory
 $(OBJ_DIR):
-	mkdir $(OBJ_DIR)
+	mkdir -p $(OBJ_DIR)
 
 # Compile source files into object files
 $(OBJ_DIR)/%.o: src/%.cpp | $(OBJ_DIR)
@@ -55,6 +55,9 @@ $(WEB_DIR)/index.html: web/index.html
 $(WEB_DIR)/app.js: web/app.js
 	mkdir -p $(WEB_DIR)
 	cp $< $@
+
+deploy:
+	./scripts/deploy-web.sh
 
 FORMAT_FILES = $(SRCS) $(wildcard src/*.h) src/web/WebIO.cpp src/web/WebIO.h
 
