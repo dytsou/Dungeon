@@ -467,18 +467,18 @@ void Dungeon::handleEvent() {
         wood--;
       }
       if (npc->askLadder && player->getMoney() >= 6) {
-        cout << "Buy Ladder?(One for each time) [Y/n]";
+        cout << "Buy Ladder?(One for each time) [y/N]";
         char ans;
-        ans = readYesNo();
+        ans = readYesNo('N');
         if (ans == 'Y' || ans == 'y') {
           this->player->setMoney(player->getMoney() - 6);
           player->haveLadder = true;
         }
       }
       if (player->getMoney() >= 15) {
-        cout << "Buy Oloo?(One for each time) [Y/n]";
+        cout << "Buy Oloo?(One for each time) [y/N]";
         char ans;
-        ans = readYesNo();
+        ans = readYesNo('N');
         if (ans == 'Y' || ans == 'y') {
           this->player->setMoney(player->getMoney() - 15);
           player->haveOloo = true;
