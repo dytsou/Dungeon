@@ -1,4 +1,5 @@
 #include "Object.h"
+#include "Output.h"
 #include "Input.h"
 #include "Dungeon.h"
 #include "Home.h"
@@ -24,7 +25,7 @@ int main() {
   });
   std::string saved;
   if (webLoadSave(saved)) {
-    cout << "Found your last game. Continue? [Y/n] ";
+    print("Found your last game. Continue? [Y/n] ");
     char ans;
     ans = readYesNo();
     if (ans == 'Y' || ans == 'y')
@@ -44,10 +45,10 @@ int main() {
   }
   clearScreen();
   if (p.isAlive()) {
-    cout << "Congratulations!!" << endl;
-    cout << "You spent " << p.getRound() << " rounds to get out of Dungeon." << endl;
+    println("Congratulations!!");
+    println("You spent ", p.getRound(), " rounds to get out of Dungeon.");
   } else
-    cout << "You lose!" << endl;
+    println("You lose!");
 #ifdef __EMSCRIPTEN__
   webClearSave();
 #endif

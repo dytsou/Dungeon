@@ -1,4 +1,5 @@
 #include "Home.h"
+#include "Output.h"
 #include "Input.h"
 #include "Console.h"
 
@@ -22,37 +23,37 @@ char Home::response(Player *player, bool askCopper) {
   axeFactory->response(askCopper);
   if (player->getTag() == "Worker" && player->getLv() >= 3 && player->getnTree() >= 5 &&
       player->getHaveLadder() == false)
-    cout << "Input 0 to use 5 wood to build a ladder." << endl;
-  cout << "Input 1 to go to Armor Factory" << endl;
-  cout << "Input 2 to go to Arrow Factory" << endl;
-  cout << "Input 3 to go to Magic Tower" << endl;
-  cout << "Input 4 to go to Axe Factory" << endl;
-  cout << "Input 5 to go to Incinerator to dump your materials" << endl;
-  cout << "Input 6 to go on your adventure" << endl;
-  cout << "Input:";
+    println("Input 0 to use 5 wood to build a ladder.");
+  println("Input 1 to go to Armor Factory");
+  println("Input 2 to go to Arrow Factory");
+  println("Input 3 to go to Magic Tower");
+  println("Input 4 to go to Axe Factory");
+  println("Input 5 to go to Incinerator to dump your materials");
+  println("Input 6 to go on your adventure");
+  print("Input:");
   factoryOp = readChar();
   char inFactoryOP;
   clearScreen();
-  cout << "Player: " << player->getName() << "  Career: Lv." << player->getLv() << " " << player->getTag() << endl;
-  cout << "Health: " << player->getHealth() << "/" << player->getMaxHealth();
+  println("Player: ", player->getName(), "  Career: Lv.", player->getLv(), " ", player->getTag());
+  print("Health: ", player->getHealth(), "/", player->getMaxHealth());
   if (player->getTag() != "Villager")
-    cout << "  Money: " << player->getMoney();
+    print("  Money: ", player->getMoney());
   if (askCopper) {
-    cout << endl;
-    cout << "Copper: " << player->getnCopper();
-    cout << "  Wood: " << player->getnTree();
+    println();
+    print("Copper: ", player->getnCopper());
+    print("  Wood: ", player->getnTree());
   }
-  cout << endl;
-  cout << "----------------------------------------" << endl;
+  println();
+  println("----------------------------------------");
   if (factoryOp == '1') {
     // Armor Factory
     armorFactory->response(askCopper);
     // cout << "You are at Armor Factory" << endl;
     if (askCopper && armorFactory->getLv() < armorFactory->getMaxLv()) {
-      cout << "Input 1 to become a Lv." << armorFactory->getLv() << " knight." << endl;
-      cout << "Input 2 to go to upgrade the factory" << endl;
-      cout << "Input 3 to go on your adventure" << endl;
-      cout << "Input:";
+      println("Input 1 to become a Lv.", armorFactory->getLv(), " knight.");
+      println("Input 2 to go to upgrade the factory");
+      println("Input 3 to go on your adventure");
+      print("Input:");
       inFactoryOP = readChar();
       if (inFactoryOP == '1')
         return 'k'; //"knight";
@@ -61,9 +62,9 @@ char Home::response(Player *player, bool askCopper) {
       else
         return 'd';
     } else {
-      cout << "Input 1 to become a Lv." << armorFactory->getLv() << " knight." << endl;
-      cout << "Input 2 to go on your adventure" << endl;
-      cout << "Input:";
+      println("Input 1 to become a Lv.", armorFactory->getLv(), " knight.");
+      println("Input 2 to go on your adventure");
+      print("Input:");
       inFactoryOP = readChar();
       if (inFactoryOP == '1')
         return 'k'; //"knight";
@@ -74,10 +75,10 @@ char Home::response(Player *player, bool askCopper) {
     // Arrow Factory
     arrowFactory->response(askCopper);
     if (askCopper && arrowFactory->getLv() < arrowFactory->getMaxLv()) {
-      cout << "Input 1 to become a Lv." << arrowFactory->getLv() << " archer." << endl;
-      cout << "Input 2 to go to upgrade the factory" << endl;
-      cout << "Input 3 to go on your adventure" << endl;
-      cout << "Input:";
+      println("Input 1 to become a Lv.", arrowFactory->getLv(), " archer.");
+      println("Input 2 to go to upgrade the factory");
+      println("Input 3 to go on your adventure");
+      print("Input:");
       inFactoryOP = readChar();
       if (inFactoryOP == '1')
         return 'a'; //"archer";
@@ -86,9 +87,9 @@ char Home::response(Player *player, bool askCopper) {
       else
         return 'd';
     } else {
-      cout << "Input 1 to become a Lv." << arrowFactory->getLv() << " archer." << endl;
-      cout << "Input 2 to go on your adventure" << endl;
-      cout << "Input:";
+      println("Input 1 to become a Lv.", arrowFactory->getLv(), " archer.");
+      println("Input 2 to go on your adventure");
+      print("Input:");
       inFactoryOP = readChar();
       if (inFactoryOP == '1')
         return 'a'; //"archer";
@@ -101,10 +102,10 @@ char Home::response(Player *player, bool askCopper) {
     // Magic Tower
     magicTower->response(askCopper);
     if (askCopper && magicTower->getLv() < magicTower->getMaxLv()) {
-      cout << "Input 1 to become a Lv." << magicTower->getLv() << " wizard." << endl;
-      cout << "Input 2 to go to upgrade the factory" << endl;
-      cout << "Input 3 to go on your adventure" << endl;
-      cout << "Input:";
+      println("Input 1 to become a Lv.", magicTower->getLv(), " wizard.");
+      println("Input 2 to go to upgrade the factory");
+      println("Input 3 to go on your adventure");
+      print("Input:");
       inFactoryOP = readChar();
 
       if (inFactoryOP == '1')
@@ -114,9 +115,9 @@ char Home::response(Player *player, bool askCopper) {
       else
         return 'd';
     } else {
-      cout << "Input 1 to become a Lv." << magicTower->getLv() << " wizard." << endl;
-      cout << "Input 2 to go on your adventure" << endl;
-      cout << "Input:";
+      println("Input 1 to become a Lv.", magicTower->getLv(), " wizard.");
+      println("Input 2 to go on your adventure");
+      print("Input:");
       inFactoryOP = readChar();
       if (inFactoryOP == '1')
         return 'z'; //"wizard";
@@ -128,10 +129,10 @@ char Home::response(Player *player, bool askCopper) {
     // Axe Factory
     axeFactory->response(askCopper);
     if (askCopper && axeFactory->getLv() < axeFactory->getMaxLv()) {
-      cout << "Input 1 to become a Lv." << axeFactory->getLv() << " worker." << endl;
-      cout << "Input 2 to go to upgrade the factory" << endl;
-      cout << "Input 3 to go on your adventure" << endl;
-      cout << "Input:";
+      println("Input 1 to become a Lv.", axeFactory->getLv(), " worker.");
+      println("Input 2 to go to upgrade the factory");
+      println("Input 3 to go on your adventure");
+      print("Input:");
       inFactoryOP = readChar();
       if (inFactoryOP == '1')
         return 'w'; //"worker";
@@ -140,9 +141,9 @@ char Home::response(Player *player, bool askCopper) {
       else
         return 'd';
     } else {
-      cout << "Input 1 to become a Lv." << axeFactory->getLv() << " worker." << endl;
-      cout << "Input 2 to go on your adventure" << endl;
-      cout << "Input:";
+      println("Input 1 to become a Lv.", axeFactory->getLv(), " worker.");
+      println("Input 2 to go on your adventure");
+      print("Input:");
       inFactoryOP = readChar();
       if (inFactoryOP == '1')
         return 'w'; //"worker";

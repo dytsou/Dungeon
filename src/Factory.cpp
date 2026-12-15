@@ -1,4 +1,5 @@
 #include "Factory.h"
+#include "Output.h"
 
 Factory::Factory() : Object("NoName", 0, "Factory") {
   this->maxCopper = 0;
@@ -91,9 +92,9 @@ bool Factory::upgradeFactory() {
 char Factory::response() { return '0'; }
 
 char Factory::response(bool askCopper) {
-  cout << getName() << ": Lv." << getLv();
+  print(getName(), ": Lv.", getLv());
   if (askCopper && getLv() < getMaxLv())
-    cout << " Copper: " << getnCopper() << "/" << getMaxCopper() << " Wood: " << getnTree() << "/" << getMaxTree();
-  cout << endl;
+    print(" Copper: ", getnCopper(), "/", getMaxCopper(), " Wood: ", getnTree(), "/", getMaxTree());
+  println();
   return '0';
 }

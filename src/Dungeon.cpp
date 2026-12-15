@@ -1,4 +1,5 @@
 #include "Dungeon.h"
+#include "Output.h"
 #include "Input.h"
 #include "Home.h"
 #include "Console.h"
@@ -32,9 +33,9 @@ Player *Dungeon::getPlayer() { return this->player; }
 
 void Dungeon::createPlayer() {
   string name;
-  std::cout << "Insert your name: ";
+  print("Insert your name: ");
   name = readWord();
-  std::cout << "Hello " << name << endl;
+  println("Hello ", name);
   this->player->setName(name);
 }
 
@@ -107,115 +108,115 @@ void Dungeon::createMap() {
 
 void Dungeon::printTitle() {
   clearScreen();
-  cout << "Player: " << player->getName() << "  Career: Lv." << player->getLv() << " " << player->getTag();
-  cout << "       Round " << round << endl;
-  cout << "Health: " << player->getHealth() << "/" << player->getMaxHealth();
+  print("Player: ", player->getName(), "  Career: Lv.", player->getLv(), " ", player->getTag());
+  println("       Round ", round);
+  print("Health: ", player->getHealth(), "/", player->getMaxHealth());
   if (this->player->getTag() != "Villager")
-    cout << "  Money: " << this->player->getMoney();
+    print("  Money: ", this->player->getMoney());
   if (this->npc->askCopper) {
-    cout << endl;
-    cout << "Copper: " << player->getnCopper();
-    cout << "  Wood: " << player->getnTree();
+    println();
+    print("Copper: ", player->getnCopper());
+    print("  Wood: ", player->getnTree());
   }
-  cout << endl;
-  cout << "--------------------------------------------------" << endl;
+  println();
+  println("--------------------------------------------------");
 }
 
 void Dungeon::printMap() {
-  cout << "Map:" << endl;
-  cout << "  0 1 2 3 4\n0 ";
+  println("Map:");
+  print("  0 1 2 3 4\n0 ");
   this->room[this->player->currentRoom->index].visible = true;
   for (int i = 0; i < 25; i++) {
     if (i == 5)
-      cout << "\n" << i / 5 << " ";
+      print("\n", i / 5, " ");
     else if (i == 10)
-      cout << "\n" << i / 5 << " ";
+      print("\n", i / 5, " ");
     else if (i == 15)
-      cout << "\n" << i / 5 << " ";
+      print("\n", i / 5, " ");
     else if (i == 20)
-      cout << "\n" << i / 5 << " ";
+      print("\n", i / 5, " ");
     if (this->room[i].visible == false)
-      cout << "? ";
+      print("? ");
     else {
       char state = this->room[i].state;
 
       if (state == 'c') {
         if (round % 8 == 0) {
           this->room[i].state = 'W';
-          cout << "W ";
+          print("W ");
         } else
-          cout << ". ";
+          print(". ");
       } else if (state == 'w') {
         if (round % 8 == 0) {
           this->room[i].state = 'C';
-          cout << "C ";
+          print("C ");
         } else
-          cout << ". ";
+          print(". ");
       } else if (state == 's') {
         if (round % 10 == 0) {
           this->room[i].state = '$';
-          cout << "$ ";
+          print("$ ");
         } else
-          cout << ". ";
+          print(". ");
       } else if (state == 'm') {
         if (round % 60 == 0) {
           this->room[i].state = 'M';
-          cout << "M ";
+          print("M ");
         } else
-          cout << ". ";
+          print(". ");
       } else if (state == 'l')
-        cout << "# ";
+        print("# ");
       else if (state == 'L' && player->haveLadder == false)
-        cout << ". ";
+        print(". ");
       else
-        cout << this->room[i].state << " ";
+        print(this->room[i].state, " ");
       // if(this->room[i].rightRoom != nullptr)
       // if(room[i+1] == true) cout << "-";
       // else
     }
   }
-  cout << "\nYour location is (" << this->player->currentRoom->index % 5 << "," << this->player->currentRoom->index / 5
-       << ")\n\n";
+  print("\nYour location is (", this->player->currentRoom->index % 5, ",", this->player->currentRoom->index / 5,
+        ")\n\n");
 }
 
 void Dungeon::printMoveMap() {
-  cout << "Map:" << endl;
-  cout << "  0 1 2 3 4\n0 ";
+  println("Map:");
+  print("  0 1 2 3 4\n0 ");
   this->room[this->player->currentRoom->index].visible = true;
   for (int i = 0; i < 25; i++) {
     if (i == 5)
-      cout << " Input w to go upper room\n" << i / 5 << " ";
+      print(" Input w to go upper room\n", i / 5, " ");
     else if (i == 10)
-      cout << " Input s to go lower room\n" << i / 5 << " ";
+      print(" Input s to go lower room\n", i / 5, " ");
     else if (i == 15)
-      cout << " Input a to go left  room\n" << i / 5 << " ";
+      print(" Input a to go left  room\n", i / 5, " ");
     else if (i == 20)
-      cout << " Input d to go right room\n" << i / 5 << " ";
+      print(" Input d to go right room\n", i / 5, " ");
     if (this->room[i].visible == false)
-      cout << "? ";
+      print("? ");
     else {
       char state = this->room[i].state;
       if (state == 'c')
-        cout << ". ";
+        print(". ");
       else if (state == 'w')
-        cout << ". ";
+        print(". ");
       else if (state == 's')
-        cout << ". ";
+        print(". ");
       else if (state == 'm')
-        cout << ". ";
+        print(". ");
       else if (state == 'l')
-        cout << "# ";
+        print("# ");
       else if (state == 'L' && player->haveLadder == false)
-        cout << ". ";
+        print(". ");
       else
-        cout << this->room[i].state << " ";
+        print(this->room[i].state, " ");
       // if(this->room[i].rightRoom != nullptr)
       // if(room[i+1] == true) cout << "-";
       // else
     }
   }
-  cout << "\nYour location is (" << this->player->currentRoom->index % 5 << "," << this->player->currentRoom->index / 5
-       << ")\n\n";
+  print("\nYour location is (", this->player->currentRoom->index % 5, ",", this->player->currentRoom->index / 5,
+        ")\n\n");
 }
 
 char Dungeon::fight(Player *player, Monster *monster) {
@@ -226,55 +227,55 @@ char Dungeon::fight(Player *player, Monster *monster) {
   monster->response();
   pauseScreen();
   while (true) {
-    cout << endl;
-    cout << player->getTag() << " attack. ";
+    println();
+    print(player->getTag(), " attack. ");
     if (player->getAttackResult()) {
       int hurt = player->getAttack() - monster->getDefense();
       if (hurt > 0) {
         monster->setHealth(monster->getHealth() - hurt);
-        cout << "Hurt=" << hurt << endl << endl;
+        println("Hurt=", hurt, "\n");
       } else
-        cout << "Hurt=0\n\n";
+        print("Hurt=0\n\n");
       if (monster->getHealth() <= 0) {
-        cout << "You win!" << endl;
+        println("You win!");
         pauseScreen();
         return 'W';
         break;
       }
     } else
-      cout << "Miss!" << endl << endl;
+      println("Miss!", "\n");
     player->response();
     monster->response();
     pauseScreen();
-    cout << endl;
-    cout << monster->getTag() << " attack. ";
+    println();
+    print(monster->getTag(), " attack. ");
     if (player->getBeAttackResult()) {
       int hurt = monster->getAttack() - player->getDefense();
       if (hurt > 0) {
         player->setHealth(player->getHealth() - hurt);
-        cout << "Hurt=" << hurt << endl << endl;
+        println("Hurt=", hurt, "\n");
       } else
-        cout << "Hurt=0\n\n";
+        print("Hurt=0\n\n");
       if (player->getHealth() <= 0) {
         pauseScreen();
         return 'L';
         break;
       }
     } else
-      cout << "Miss!" << endl << endl;
+      println("Miss!", "\n");
     player->response();
     monster->response();
-    cout << "\nDo you want to escape? [Y/n] ";
+    print("\nDo you want to escape? [Y/n] ");
     char ans;
     ans = readYesNo();
     if (ans == 'Y' || ans == 'y') {
       if (player->getEscapeResult()) {
-        cout << "Escape Success" << endl;
+        println("Escape Success");
         pauseScreen();
         return 'E'; // escape
         break;
       } else
-        cout << "Escape Fail" << endl;
+        println("Escape Fail");
     }
   }
 }
@@ -282,11 +283,11 @@ char Dungeon::fight(Player *player, Monster *monster) {
 void Dungeon::handleMovement() {
   if (player->currentRoom->state != 'B') {
     char wasd;
-    cout << "Input:";
+    print("Input:");
     wasd = readChar();
     while (!(player->movement(wasd))) {
-      cout << "There is a wall." << endl;
-      cout << "Input:";
+      println("There is a wall.");
+      print("Input:");
       wasd = readChar();
     }
   }
@@ -298,8 +299,8 @@ void Dungeon::handleEvent() {
   if (state == 'H') {
     // update factory, change job, return health
     player->setHealth(player->getMaxHealth());
-    cout << "You are at Home" << endl;
-    cout << "Enter your Home? [Y/n] ";
+    println("You are at Home");
+    print("Enter your Home? [Y/n] ");
     char ans;
     ans = readYesNo();
     if (ans == 'Y' || ans == 'y') {
@@ -310,7 +311,7 @@ void Dungeon::handleEvent() {
   /*empty start*/
   else if (state == '.') {
     if (!emptyMsgShown) {
-      cout << "It is an empty space." << endl;
+      println("It is an empty space.");
       emptyMsgShown = true;
       pauseScreen();
     }
@@ -325,15 +326,15 @@ void Dungeon::handleEvent() {
         this->player->setnCopper(player->getnCopper() + 1);
         if (player->getLv() >= 3 && this->player->getnCopper() + this->player->getnTree() < (5 + player->getLv() * 4)) {
           this->player->setnCopper(player->getnCopper() + 1);
-          cout << "You get 2 Copper" << endl;
+          println("You get 2 Copper");
         } else
-          cout << "You get Copper" << endl;
+          println("You get Copper");
         this->player->currentRoom->state = 'c';
       } else {
-        cout << "Your backpack is full." << endl;
+        println("Your backpack is full.");
       }
     } else
-      cout << "There is a copper mine." << endl;
+      println("There is a copper mine.");
 
     pauseScreen();
   } else if (state == 'c') {
@@ -349,15 +350,15 @@ void Dungeon::handleEvent() {
         this->player->setnTree(player->getnTree() + 1);
         if (player->getLv() >= 3 && this->player->getnCopper() + this->player->getnTree() < (5 + player->getLv() * 4)) {
           this->player->setnTree(player->getnTree() + 1);
-          cout << "You get 2 Wood" << endl;
+          println("You get 2 Wood");
         } else
-          cout << "You get Wood" << endl;
+          println("You get Wood");
         this->player->currentRoom->state = 'w';
       } else {
-        cout << "Your backpack is full." << endl;
+        println("Your backpack is full.");
       }
     } else
-      cout << "There is a tree." << endl;
+      println("There is a tree.");
     pauseScreen();
   } else if (state == 'w') {
     // nothing to do.
@@ -367,7 +368,7 @@ void Dungeon::handleEvent() {
   else if (state == '$') {
     // collect money
     this->player->setMoney(this->player->getMoney() + 1);
-    cout << "You get Money" << endl;
+    println("You get Money");
     this->player->currentRoom->state = 's';
     pauseScreen();
   } else if (state == 's') {
@@ -377,7 +378,7 @@ void Dungeon::handleEvent() {
   /*monster start*/
   else if (state == 'M') {
     // fight monster
-    cout << "You enter Monster's room." << endl;
+    println("You enter Monster's room.");
     pauseScreen();
     clearScreen();
     char result = 0;
@@ -399,7 +400,7 @@ void Dungeon::handleEvent() {
     default:
       break;
     }
-    cout << result;
+    print(result);
     if (result == 'E') {
       Room *tmp = player->currentRoom;
       player->currentRoom = player->previousRoom;
@@ -418,7 +419,7 @@ void Dungeon::handleEvent() {
   /*boss start*/
   else if (state == 'B') {
     // fight boss
-    cout << "You enter Boss's room." << endl;
+    println("You enter Boss's room.");
     pauseScreen();
     clearScreen();
     char result = fight(player, boss);
@@ -435,17 +436,17 @@ void Dungeon::handleEvent() {
   /*shop start*/
   else if (state == 'S') {
     // buy item
-    cout << "You are at Shop" << endl;
-    cout << "You have $" << player->getMoney() << endl << endl;
-    cout << "\"What do you want to buy?\"" << endl;
-    cout << "\"Copper $1  Wood $1 \"" << endl;
+    println("You are at Shop");
+    println("You have $", player->getMoney(), "\n");
+    println("\"What do you want to buy?\"");
+    println("\"Copper $1  Wood $1 \"");
     if (this->npc->askLadder)
-      cout << "\"Ladder $6 Oloo $15\"";
+      print("\"Ladder $6 Oloo $15\"");
     else
-      cout << "\"Oloo $15\"" << endl;
+      println("\"Oloo $15\"");
     int copper, wood;
     if (player->getMoney() > 0) {
-      cout << "Copper for (input number)";
+      print("Copper for (input number)");
       copper = readCount();
       while (this->player->getnCopper() + this->player->getnTree() < (5 + player->getLv() * 4) &&
              player->getMoney() >= 1 && copper) {
@@ -453,7 +454,7 @@ void Dungeon::handleEvent() {
         this->player->setMoney(player->getMoney() - 1);
         copper--;
       }
-      cout << "Wood for ";
+      print("Wood for ");
       wood = readCount();
       while (this->player->getnCopper() + this->player->getnTree() < (5 + player->getLv() * 4) &&
              player->getMoney() >= 1 && wood) {
@@ -462,7 +463,7 @@ void Dungeon::handleEvent() {
         wood--;
       }
       if (npc->askLadder && !player->haveLadder && player->getMoney() >= 6) {
-        cout << "Buy Ladder?(One for each time) [y/N]";
+        print("Buy Ladder?(One for each time) [y/N]");
         char ans;
         ans = readYesNo('N');
         if (ans == 'Y' || ans == 'y') {
@@ -471,7 +472,7 @@ void Dungeon::handleEvent() {
         }
       }
       if (!player->haveOloo && player->getMoney() >= 15) {
-        cout << "Buy Oloo?(One for each time) [y/N]";
+        print("Buy Oloo?(One for each time) [y/N]");
         char ans;
         ans = readYesNo('N');
         if (ans == 'Y' || ans == 'y') {
@@ -480,7 +481,7 @@ void Dungeon::handleEvent() {
         }
       }
     } else {
-      cout << "You have no money?! GET OUT!!" << endl;
+      println("You have no money?! GET OUT!!");
       pauseScreen();
     }
   }
@@ -491,14 +492,14 @@ void Dungeon::handleEvent() {
     // else if you carry ladder, you can place it
     // if you place ladder, you can enter boss room.
     char ans;
-    cout << endl;
+    println();
     if (player->haveLadder) {
-      cout << "Do you want to place your ladder? [Y/n]";
+      print("Do you want to place your ladder? [Y/n]");
       ans = readYesNo();
       if (ans == 'Y' || ans == 'y') {
-        cout << "You place your ladder" << endl;
+        println("You place your ladder");
         this->player->getCurrentRoom()->state = 'l';
-        cout << "Enter boss room? [Y/n] ";
+        print("Enter boss room? [Y/n] ");
         ans = readYesNo();
         if (ans == 'Y' || ans == 'y') {
           player->previousRoom = player->currentRoom;
@@ -507,9 +508,9 @@ void Dungeon::handleEvent() {
       }
     }
   } else if (state == 'l') {
-    cout << endl;
+    println();
     char enter;
-    cout << "Enter boss room? [Y/n] ";
+    print("Enter boss room? [Y/n] ");
     enter = readYesNo();
     if (enter == 'Y' || enter == 'y') {
       player->previousRoom = player->currentRoom;
@@ -519,11 +520,11 @@ void Dungeon::handleEvent() {
   /*ladder end*/
   /*NPC start*/
   else if (state == 'N') {
-    cout << "You met NPC.\n\nNPC:";
+    print("You met NPC.\n\nNPC:");
     npc->response(player->getLv(), player->getTag());
     pauseScreen();
   } else if (state == 'F' && player->getTag() == "Archer" && npc->askFireAttack) {
-    cout << "Do you want to light your arrow? [Y/n] ";
+    print("Do you want to light your arrow? [Y/n] ");
     char ans;
     ans = readYesNo();
     if (ans == 'Y' || ans == 'y') {
@@ -533,7 +534,7 @@ void Dungeon::handleEvent() {
   }
   if (state != 'H' && state != 'N' && state != 'S' && state != 'F' && player->getTag() == "Wizard" &&
       npc->askFire == true) {
-    cout << "Do you want to set fire here? [Y/n] ";
+    print("Do you want to set fire here? [Y/n] ");
     char ans;
     ans = readYesNo();
     if (ans == 'Y' || ans == 'y')
@@ -544,29 +545,29 @@ void Dungeon::handleEvent() {
 
 void Dungeon::startGame() {
   clearScreen();
-  cout << "\"Welcome to Dungeon.\"" << endl;
+  println("\"Welcome to Dungeon.\"");
   pauseScreen();
   clearScreen();
-  cout << "\"Welcome to Dungeon.\"" << endl;
-  cout << "\"The game goal is to escape from Dungeon.\"" << endl;
+  println("\"Welcome to Dungeon.\"");
+  println("\"The game goal is to escape from Dungeon.\"");
   pauseScreen();
   clearScreen();
-  cout << "\"Welcome to Dungeon.\"" << endl;
-  cout << "\"The game goal is to escape from Dungeon.\"" << endl;
-  cout << "\"But how?\"" << endl;
+  println("\"Welcome to Dungeon.\"");
+  println("\"The game goal is to escape from Dungeon.\"");
+  println("\"But how?\"");
   pauseScreen();
   clearScreen();
-  cout << "\"Welcome to Dungeon.\"" << endl;
-  cout << "\"The game goal is to escape from Dungeon.\"" << endl;
-  cout << "\"But how?\"" << endl;
-  cout << "\"I don't want to tell you.\"" << endl;
+  println("\"Welcome to Dungeon.\"");
+  println("\"The game goal is to escape from Dungeon.\"");
+  println("\"But how?\"");
+  println("\"I don't want to tell you.\"");
   pauseScreen();
   clearScreen();
-  cout << "\"Welcome to Dungeon.\"" << endl;
-  cout << "\"The game goal is to escape from Dungeon.\"" << endl;
-  cout << "\"But how?\"" << endl;
-  cout << "\"I don't want to tell you.\"" << endl;
-  cout << "\"Enjoy your game.\"" << endl;
+  println("\"Welcome to Dungeon.\"");
+  println("\"The game goal is to escape from Dungeon.\"");
+  println("\"But how?\"");
+  println("\"I don't want to tell you.\"");
+  println("\"Enjoy your game.\"");
   pauseScreen();
   clearScreen();
   setMember();
@@ -635,7 +636,7 @@ void Dungeon::homeEvent() {
       player->setEscape(40 + 15 * lv);
       player->setHealth(70 * lv);
       player->setMaxHealth(70 * lv);
-      cout << "You are a Lv." << lv << " knight." << endl;
+      println("You are a Lv.", lv, " knight.");
       pauseScreen();
     }
     // upgrade ArmorFactory
@@ -657,14 +658,14 @@ void Dungeon::homeEvent() {
         }
         if (this->home->armorFactory->upgradeFactory()) {
           if (this->home->armorFactory->getLv() == this->home->armorFactory->getMaxLv())
-            cout << "Your Armor Factory has upgraded to Max Lv." << home->armorFactory->getLv() << " !\n" << endl;
+            println("Your Armor Factory has upgraded to Max Lv.", home->armorFactory->getLv(), " !\n");
           else
-            cout << "Your Armor Factory has upgraded to Lv." << home->armorFactory->getLv() << " !\n" << endl;
+            println("Your Armor Factory has upgraded to Lv.", home->armorFactory->getLv(), " !\n");
           pauseScreen();
         }
         home->armorFactory->response(npc->askCopper);
       } else if (home->armorFactory->getLv() >= home->armorFactory->getMaxLv())
-        cout << "Your Armor Factory has reached Max Lv." << home->armorFactory->getLv() << " !\n" << endl;
+        println("Your Armor Factory has reached Max Lv.", home->armorFactory->getLv(), " !\n");
       pauseScreen();
     }
     // change to archer
@@ -682,7 +683,7 @@ void Dungeon::homeEvent() {
       player->setEscape(40 + 10 * lv);
       player->setHealth(30 + 30 * lv);
       player->setMaxHealth(30 + 30 * lv);
-      cout << "You are a Lv." << lv << " archer." << endl;
+      println("You are a Lv.", lv, " archer.");
       pauseScreen();
 
     }
@@ -705,14 +706,14 @@ void Dungeon::homeEvent() {
         }
         if (this->home->arrowFactory->upgradeFactory()) {
           if (this->home->arrowFactory->getLv() == this->home->arrowFactory->getMaxLv())
-            cout << "Your Arrow Factory has upgraded to Max Lv." << home->arrowFactory->getLv() << " !\n" << endl;
+            println("Your Arrow Factory has upgraded to Max Lv.", home->arrowFactory->getLv(), " !\n");
           else
-            cout << "Your Arrow Factory has upgraded to Lv." << home->arrowFactory->getLv() << " !\n" << endl;
+            println("Your Arrow Factory has upgraded to Lv.", home->arrowFactory->getLv(), " !\n");
           pauseScreen();
         }
         home->arrowFactory->response(npc->askCopper);
       } else if (home->arrowFactory->getLv() >= home->arrowFactory->getMaxLv())
-        cout << "Your Arrow Factory has reached Max Lv." << home->arrowFactory->getLv() << " !\n" << endl;
+        println("Your Arrow Factory has reached Max Lv.", home->arrowFactory->getLv(), " !\n");
       pauseScreen();
     }
     // change to wizard
@@ -727,7 +728,7 @@ void Dungeon::homeEvent() {
       player->setEscape(60 + 10 * lv);
       player->setHealth(20 * lv);
       player->setMaxHealth(20 * lv);
-      cout << "You are a Lv." << lv << " wizard." << endl;
+      println("You are a Lv.", lv, " wizard.");
       pauseScreen();
     }
     // upgrade MagicTower
@@ -742,14 +743,14 @@ void Dungeon::homeEvent() {
         }
         if (this->home->magicTower->upgradeFactory()) {
           if (this->home->magicTower->getLv() == this->home->magicTower->getMaxLv())
-            cout << "Your Magic Tower has upgraded to Max Lv." << home->magicTower->getLv() << " !\n" << endl;
+            println("Your Magic Tower has upgraded to Max Lv.", home->magicTower->getLv(), " !\n");
           else
-            cout << "Your Magic Tower has upgraded to Lv." << home->magicTower->getLv() << " !\n" << endl;
+            println("Your Magic Tower has upgraded to Lv.", home->magicTower->getLv(), " !\n");
           pauseScreen();
         }
         home->magicTower->response(npc->askCopper);
       } else if (home->magicTower->getLv() >= home->magicTower->getMaxLv())
-        cout << "Your Magic Tower has reached Max Lv." << home->magicTower->getLv() << " !\n" << endl;
+        println("Your Magic Tower has reached Max Lv.", home->magicTower->getLv(), " !\n");
       pauseScreen();
     }
     // change to worker
@@ -764,7 +765,7 @@ void Dungeon::homeEvent() {
       player->setEscape(30);
       player->setHealth(60);
       player->setMaxHealth(60);
-      cout << "You are a Lv." << lv << " worker." << endl;
+      println("You are a Lv.", lv, " worker.");
       pauseScreen();
     }
     // upgrade AxeFactory
@@ -786,29 +787,29 @@ void Dungeon::homeEvent() {
         }
         if (this->home->axeFactory->upgradeFactory()) {
           if (this->home->axeFactory->getLv() == this->home->axeFactory->getMaxLv())
-            cout << "Your Axe Factory has upgraded to Max Lv." << home->axeFactory->getLv() << " !\n" << endl;
+            println("Your Axe Factory has upgraded to Max Lv.", home->axeFactory->getLv(), " !\n");
           else
-            cout << "Your Axe Factory has upgraded to Lv." << home->axeFactory->getLv() << " !\n" << endl;
+            println("Your Axe Factory has upgraded to Lv.", home->axeFactory->getLv(), " !\n");
           pauseScreen();
         }
         home->axeFactory->response(npc->askCopper);
       } else if (home->axeFactory->getLv() >= home->axeFactory->getMaxLv())
-        cout << "Your Axe Factory has reached Max Lv." << home->axeFactory->getLv() << " !\n" << endl;
+        println("Your Axe Factory has reached Max Lv.", home->axeFactory->getLv(), " !\n");
       pauseScreen();
     } else if (homeOp == 'L') {
       player->setnTree(player->getnTree() - 5);
       player->haveLadder = true;
-      cout << "You get a ladder." << endl;
+      println("You get a ladder.");
       pauseScreen();
     } else if (homeOp == 'I') {
       int copper, wood;
-      cout << "Dump Copper for (input number)";
+      print("Dump Copper for (input number)");
       copper = readCount();
       while (this->player->getnCopper() > 0 && copper) {
         this->player->setnCopper(player->getnCopper() - 1);
         copper--;
       }
-      cout << "Wood for ";
+      print("Wood for ");
       wood = readCount();
       while (this->player->getnTree() > 0 && wood) {
         this->player->setnTree(this->player->getnTree() - 1);

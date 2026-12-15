@@ -1,4 +1,5 @@
 #include "Player.h"
+#include "Output.h"
 #include "Room.h"
 
 Player::Player() : GameCharacter("NoName", 0, "Villager", 20, 20, 2, 2) {
@@ -116,8 +117,8 @@ bool Player::getEscapeResult() {
 }
 
 char Player::response() {
-  cout << this->getTag() << ":Lv." << this->getLv() << "  Health: " << this->getHealth() << "/" << this->getMaxHealth();
-  cout << "  Attack: " << this->getAttack() << " (" << this->getAttackMiss()
-       << "% miss)  Defense: " << this->getDefense() << " (" << this->getBeAttackMiss() << "% lucky)\n";
+  print(this->getTag(), ":Lv.", this->getLv(), "  Health: ", this->getHealth(), "/", this->getMaxHealth());
+  print("  Attack: ", this->getAttack(), " (", this->getAttackMiss(), "% miss)  Defense: ", this->getDefense(), " (",
+        this->getBeAttackMiss(), "% lucky)\n");
   return '0';
 }
