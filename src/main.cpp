@@ -3,6 +3,8 @@
 #include "Dungeon.h"
 #include "Home.h"
 #include "Console.h"
+#include <cstdlib>
+#include <ctime>
 #include <iostream>
 #include <string>
 #ifdef __EMSCRIPTEN__
@@ -11,6 +13,7 @@
 using namespace std;
 
 int main() {
+  srand(static_cast<unsigned>(time(nullptr)));
   Dungeon p;
   bool resumed = false;
 #ifdef __EMSCRIPTEN__
@@ -41,7 +44,7 @@ int main() {
   }
   clearScreen();
   if (p.isAlive()) {
-    cout << "Congradulations!!" << endl;
+    cout << "Congratulations!!" << endl;
     cout << "You spent " << p.getRound() << " rounds to get out of Dungeon." << endl;
   } else
     cout << "You lose!" << endl;

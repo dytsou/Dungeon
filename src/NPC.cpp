@@ -39,7 +39,7 @@ char NPC::response(int Lv, string playerTag) {
   } else if (playerTag == "Wizard") {
     metWizard++;
     if (metWizard % 3 == 1 && askLadder)
-      cout << "You could froze dwarf to stop him from breaking ladders." << endl;
+      cout << "You could freeze dwarf to stop him from breaking ladders." << endl;
     else {
       cout << "You could set fire." << endl;
       askFire = true;
@@ -50,7 +50,7 @@ char NPC::response(int Lv, string playerTag) {
     if (metWorker % 3 == 1)
       cout << "You could cut down tree and mine copper to upgrade factory." << endl;
     else if (metWorker % 3 == 2)
-      cout << "The block where you have mined will grow trees, and where you cut down tree will grow copper" << endl;
+      cout << "The block where you have mined will grow trees, and where you cut down a tree will grow copper" << endl;
     else {
       cout << "You could build ladder to enter boss room quicker." << endl;
       askLadder = true;

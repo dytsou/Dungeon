@@ -92,7 +92,6 @@ bool Player::movement(char c) { // if block return F;
 }
 
 bool Player::getAttackResult() {
-  srand(time(NULL));
   int x = rand() % 100;
   if (x > this->attackMiss)
     return true;
@@ -101,7 +100,6 @@ bool Player::getAttackResult() {
 }
 
 bool Player::getBeAttackResult() {
-  srand(time(NULL));
   int x = rand() % 100;
   if (x > this->beAttackMiss)
     return true;
@@ -110,7 +108,6 @@ bool Player::getBeAttackResult() {
 }
 
 bool Player::getEscapeResult() {
-  srand(time(NULL));
   int x = rand() % 100;
   if (x < this->escape)
     return true;
