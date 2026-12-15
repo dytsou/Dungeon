@@ -56,6 +56,14 @@ $(WEB_DIR)/app.js: web/app.js
 	mkdir -p $(WEB_DIR)
 	cp $< $@
 
+FORMAT_FILES = $(SRCS) $(wildcard src/*.h) src/web/WebIO.cpp src/web/WebIO.h
+
+format:
+	clang-format -i $(FORMAT_FILES)
+
+lint:
+	clang-tidy $(SRCS) -- -std=c++11
+
 # Clean up object files, the target executable, and the object files directory
 # (Windows sets OS=Windows_NT; use cmd builtins there, POSIX tools elsewhere)
 ifeq ($(OS),Windows_NT)

@@ -42,6 +42,26 @@ To clean build files:
 make clean
 ```
 
+### Web Version
+
+Requires [Emscripten](https://emscripten.org) (`brew install emscripten`).
+
+```bash
+make web
+python3 -m http.server -d build/web 8000
+```
+
+Then open http://localhost:8000. Progress is saved in the browser's localStorage whenever the game waits for input.
+
+### Formatting and Linting
+
+Requires `clang-format` and `clang-tidy` (`brew install clang-format llvm`; add `/opt/homebrew/opt/llvm/bin` to `PATH` for `clang-tidy`).
+
+```bash
+make format
+make lint
+```
+
 ## Project Structure
 
 ```

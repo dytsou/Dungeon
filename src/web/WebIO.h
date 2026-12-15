@@ -6,8 +6,8 @@
 
 void webInstall();
 void webSetBeforeInputHook(std::function<void()> hook);
-void webStoreSave(const std::string& text);
-bool webLoadSave(std::string& out);
+void webStoreSave(const std::string &text);
+bool webLoadSave(std::string &out);
 void webClearSave();
 
 #endif // WEB_IO_H_INCLUDED
