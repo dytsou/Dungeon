@@ -1,4 +1,5 @@
 #include "Dungeon.h"
+#include "Input.h"
 #include "Home.h"
 #include "Console.h"
 
@@ -33,6 +34,7 @@ void Dungeon::createPlayer() {
   string name;
   std::cout << "Insert your name: ";
   std::cin >> name;
+  skipLine();
   std::cout << "Hello " << name << endl;
   this->player->setName(name);
 }
@@ -265,7 +267,7 @@ char Dungeon::fight(Player *player, Monster *monster) {
     monster->response();
     cout << "\nDo you want to escape? [Y/n] ";
     char ans;
-    cin >> ans;
+    ans = readYesNo();
     if (ans == 'Y' || ans == 'y') {
       if (player->getEscapeResult()) {
         cout << "Escape Success" << endl;
@@ -283,10 +285,12 @@ void Dungeon::handleMovement() {
     char wasd;
     cout << "Input:";
     cin >> wasd;
+    skipLine();
     while (!(player->movement(wasd))) {
       cout << "There is a wall." << endl;
       cout << "Input:";
       cin >> wasd;
+      skipLine();
     }
   }
 }
@@ -300,7 +304,7 @@ void Dungeon::handleEvent() {
     cout << "You are at Home" << endl;
     cout << "Enter your Home? [Y/n] ";
     char ans;
-    cin >> ans;
+    ans = readYesNo();
     if (ans == 'Y' || ans == 'y') {
       homeEvent();
     }
@@ -446,6 +450,7 @@ void Dungeon::handleEvent() {
     if (player->getMoney() > 0) {
       cout << "Copper for (input number)";
       cin >> copper;
+      skipLine();
       while (this->player->getnCopper() + this->player->getnTree() < (5 + player->getLv() * 4) &&
              player->getMoney() >= 2 && copper) {
         this->player->setnCopper(player->getnCopper() + 1);
@@ -454,6 +459,7 @@ void Dungeon::handleEvent() {
       }
       cout << "Wood for ";
       cin >> wood;
+      skipLine();
       while (this->player->getnCopper() + this->player->getnTree() < (5 + player->getLv() * 4) &&
              player->getMoney() >= 2 && wood) {
         this->player->setnTree(this->player->getnTree() + 1);
@@ -463,7 +469,7 @@ void Dungeon::handleEvent() {
       if (npc->askLadder && player->getMoney() >= 6) {
         cout << "Buy Ladder?(One for each time) [Y/n]";
         char ans;
-        cin >> ans;
+        ans = readYesNo();
         if (ans == 'Y' || ans == 'y') {
           this->player->setMoney(player->getMoney() - 6);
           player->haveLadder = true;
@@ -472,7 +478,7 @@ void Dungeon::handleEvent() {
       if (player->getMoney() >= 15) {
         cout << "Buy Oloo?(One for each time) [Y/n]";
         char ans;
-        cin >> ans;
+        ans = readYesNo();
         if (ans == 'Y' || ans == 'y') {
           this->player->setMoney(player->getMoney() - 15);
           player->haveOloo = true;
@@ -493,12 +499,12 @@ void Dungeon::handleEvent() {
     cout << endl;
     if (player->haveLadder) {
       cout << "Do you want to place you ladder? [Y/n]";
-      cin >> ans;
+      ans = readYesNo();
       if (ans == 'Y' || ans == 'y') {
         cout << "You place your ladder" << endl;
         this->player->getCurrentRoom()->state = 'l';
         cout << "Enter boss room? [Y/n] ";
-        cin >> ans;
+        ans = readYesNo();
         if (ans == 'Y' || ans == 'y') {
           player->previousRoom = player->currentRoom;
           player->currentRoom = &(this->room[24]);
@@ -509,7 +515,7 @@ void Dungeon::handleEvent() {
     cout << endl;
     char enter;
     cout << "Enter boss room? [Y/n] ";
-    cin >> enter;
+    enter = readYesNo();
     if (enter == 'Y' || enter == 'y') {
       player->previousRoom = player->currentRoom;
       player->currentRoom = &(this->room[24]);
@@ -524,7 +530,7 @@ void Dungeon::handleEvent() {
   } else if (state == 'F' && player->getTag() == "Archer" && npc->askFireAttack) {
     cout << "Do you want to light your arrow? [Y/n] ";
     char ans;
-    cin >> ans;
+    ans = readYesNo();
     if (ans == 'Y' || ans == 'y') {
       player->setTag("FireArcher");
       player->setAttack(12 * player->getLv());
@@ -534,7 +540,7 @@ void Dungeon::handleEvent() {
       npc->askFire == true) {
     cout << "Do you want to set fire here? [Y/n] ";
     char ans;
-    cin >> ans;
+    ans = readYesNo();
     if (ans == 'Y' || ans == 'y')
       player->currentRoom->state = 'F';
   }
@@ -803,12 +809,14 @@ void Dungeon::homeEvent() {
       int copper, wood;
       cout << "Dump Copper for (input number)";
       cin >> copper;
+      skipLine();
       while (this->player->getnCopper() > 0 && copper) {
         this->player->setnCopper(player->getnCopper() - 1);
         copper--;
       }
       cout << "Wood for ";
       cin >> wood;
+      skipLine();
       while (this->player->getnTree() > 0 && wood) {
         this->player->setnTree(this->player->getnTree() - 1);
         wood--;

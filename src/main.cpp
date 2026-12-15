@@ -1,4 +1,5 @@
 #include "Object.h"
+#include "Input.h"
 #include "Dungeon.h"
 #include "Home.h"
 #include "Console.h"
@@ -22,7 +23,7 @@ int main() {
   if (webLoadSave(saved)) {
     cout << "Found your last game. Continue? [Y/n] ";
     char ans;
-    cin >> ans;
+    ans = readYesNo();
     if (ans == 'Y' || ans == 'y')
       resumed = p.loadState(saved);
     if (!resumed)

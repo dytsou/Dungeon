@@ -1,4 +1,5 @@
 #include "Home.h"
+#include "Input.h"
 #include "Console.h"
 
 Home::Home() {}
@@ -30,6 +31,7 @@ char Home::response(Player *player, bool askCopper) {
   cout << "Input 6 to go on your adventure" << endl;
   cout << "Input:";
   cin >> factoryOp;
+  skipLine();
   char inFactoryOP;
   clearScreen();
   cout << "Player: " << player->getName() << "  Career: Lv." << player->getLv() << " " << player->getTag() << endl;
@@ -53,6 +55,7 @@ char Home::response(Player *player, bool askCopper) {
       cout << "Input 3 to go on your adventure" << endl;
       cout << "Input:";
       cin >> inFactoryOP;
+      skipLine();
       if (inFactoryOP == '1')
         return 'k'; //"knight";
       else if (inFactoryOP == '2')
@@ -64,6 +67,7 @@ char Home::response(Player *player, bool askCopper) {
       cout << "Input 2 to go on your adventure" << endl;
       cout << "Input:";
       cin >> inFactoryOP;
+      skipLine();
       if (inFactoryOP == '1')
         return 'k'; //"knight";
       else
@@ -78,6 +82,7 @@ char Home::response(Player *player, bool askCopper) {
       cout << "Input 3 to go on your adventure" << endl;
       cout << "Input:";
       cin >> inFactoryOP;
+      skipLine();
       if (inFactoryOP == '1')
         return 'a'; //"archer";
       else if (inFactoryOP == '2')
@@ -89,6 +94,7 @@ char Home::response(Player *player, bool askCopper) {
       cout << "Input 2 to go on your adventure" << endl;
       cout << "Input:";
       cin >> inFactoryOP;
+      skipLine();
       if (inFactoryOP == '1')
         return 'a'; //"archer";
       else
@@ -105,6 +111,7 @@ char Home::response(Player *player, bool askCopper) {
       cout << "Input 3 to go on your adventure" << endl;
       cout << "Input:";
       cin >> inFactoryOP;
+      skipLine();
 
       if (inFactoryOP == '1')
         return 'z'; //"wizard";
@@ -117,6 +124,7 @@ char Home::response(Player *player, bool askCopper) {
       cout << "Input 2 to go on your adventure" << endl;
       cout << "Input:";
       cin >> inFactoryOP;
+      skipLine();
       if (inFactoryOP == '1')
         return 'z'; //"wizard";
       else
@@ -132,6 +140,7 @@ char Home::response(Player *player, bool askCopper) {
       cout << "Input 3 to go on your adventure" << endl;
       cout << "Input:";
       cin >> inFactoryOP;
+      skipLine();
       if (inFactoryOP == '1')
         return 'w'; //"worker";
       else if (inFactoryOP == '2')
@@ -143,6 +152,7 @@ char Home::response(Player *player, bool askCopper) {
       cout << "Input 2 to go on your adventure" << endl;
       cout << "Input:";
       cin >> inFactoryOP;
+      skipLine();
       if (inFactoryOP == '1')
         return 'w'; //"worker";
       else
