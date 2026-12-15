@@ -115,7 +115,7 @@ char Factory::response(){
 
 char Factory::response(bool askCopper){
     cout << getName() << ": Lv." << getLv();
-    if(askCopper && getLv()<getMaxLv()) printf(" Copper: %d/%d Wood: %d/%d", getnCopper(), getMaxCopper(), getnTree(), getMaxTree());
+    if(askCopper && getLv()<getMaxLv()) cout << " Copper: " << getnCopper() << "/" << getMaxCopper() << " Wood: " << getnTree() << "/" << getMaxTree();
     cout << endl;
     return '0';
 }

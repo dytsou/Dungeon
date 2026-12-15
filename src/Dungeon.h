@@ -32,6 +32,11 @@ private:
     Monster* monster22;
     Monster* boss;
     int round;
+    bool ready;
+    int turnRound;
+    int turnTick;
+    int oloTick;
+    bool emptyMsgShown;
 public:
     Dungeon();
 
@@ -81,7 +86,9 @@ public:
 
     void homeEvent();
 
-
+    bool isReady() const;
+    std::string saveState();
+    bool loadState(const std::string&);
 };
 
 

@@ -3,7 +3,26 @@
 #include "Console.h"
 
 Dungeon::Dungeon(){
+    this->player = nullptr;
+    this->room = nullptr;
+    this->home = nullptr;
+    this->npc = nullptr;
+    this->monster7 = nullptr;
+    this->monster13 = nullptr;
+    this->monster16 = nullptr;
+    this->monster17 = nullptr;
+    this->monster22 = nullptr;
+    this->boss = nullptr;
+    this->round = 0;
+    this->ready = false;
+    this->turnRound = 0;
+    this->turnTick = 0;
+    this->oloTick = 0;
+    this->emptyMsgShown = false;
+}
 
+bool Dungeon::isReady() const{
+    return ready;
 }
 
 Room* Dungeon::getRoom(int i){
@@ -30,7 +49,7 @@ void Dungeon::setMember(){
     this->player = new Player("NoName", 0, "Villager", 20, 20, 2, 50, 2, 0, 0, 0, 3, 1, false);
     //Player::Player(string name, int Lv, string tag, int maxHealth, int health, int attack,
                     //int attackMiss, int defense, int beAttackMiss, int escape, int money,int nCopper, int nTree, bool haveLadder):
-    this->room = (Room*)calloc(25,sizeof(Room));
+    this->room = new Room[25];
     for(int i=0; i<25; i++)
     this->npc= new NPC(false,false,false,false);//NPC::NPC(bool askCopper, bool askLadder)
     this->home = new Home(&room[1]);
@@ -272,11 +291,10 @@ void Dungeon::handleEvent(){
 /*at home end*/
 /*empty start*/
     else if(state == '.'){
-        static int i=0;
-        if(!i)
+        if(!emptyMsgShown)
         {
             cout << "It is an empty space." << endl;
-            i++;
+            emptyMsgShown = true;
             pauseScreen();
         }
         //nothing to do.
@@ -544,6 +562,7 @@ void Dungeon::handleEvent(){
     createPlayer();
     createMap();
     resetRound();
+    this->ready = true;
 }
 
  bool Dungeon::checkGameLogic(){
@@ -561,10 +580,11 @@ bool Dungeon::isAlive(){
 }
 
  void Dungeon::runDungeon(){
+    this->turnRound = this->round;
+    this->turnTick = this->oloTick;
     if(this->player->haveOloo){
-        static int i=0;
-        if(i%2==1) this->round +=1;
-        i++;
+        if(this->oloTick%2==1) this->round +=1;
+        this->oloTick++;
     }
     else this->round +=1;
     printTitle();
@@ -605,7 +625,7 @@ void Dungeon::homeEvent(){
                 player->setEscape(40+15*lv);
                 player->setHealth(70*lv);
                 player->setMaxHealth(70*lv);
-                printf("You are a Lv.%d knight.\n", lv);
+                cout << "You are a Lv." << lv << " knight." << endl;
                 pauseScreen();
             }
     //upgrade ArmorFactory
@@ -649,7 +669,7 @@ void Dungeon::homeEvent(){
                 player->setEscape(40+10*lv);
                 player->setHealth(30+30*lv);
                 player->setMaxHealth(30+30*lv);
-                printf("You are a Lv.%d archer.\n", lv);
+                cout << "You are a Lv." << lv << " archer." << endl;
                 pauseScreen();
 
             }
@@ -693,7 +713,7 @@ void Dungeon::homeEvent(){
                 player->setEscape(60+10*lv);
                 player->setHealth(20*lv);
                 player->setMaxHealth(20*lv);
-                printf("You are a Lv.%d wizard.\n", lv);
+                cout << "You are a Lv." << lv << " wizard." << endl;
                 pauseScreen();
             }
     //upgrade MagicTower
@@ -730,7 +750,7 @@ void Dungeon::homeEvent(){
                 player->setEscape(30);
                 player->setHealth(60);
                 player->setMaxHealth(60);
-                printf("You are a Lv.%d worker.\n", lv);
+                cout << "You are a Lv." << lv << " worker." << endl;
                 pauseScreen();
             }
     //upgrade AxeFactory

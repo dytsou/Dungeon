@@ -19,6 +19,9 @@ private:
     bool askLadder;
     bool askFire;
     bool askFireAttack;
+    int metArcher;
+    int metWizard;
+    int metWorker;
 };
 
 #endif // NPC_H_INCLUDED
