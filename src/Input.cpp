@@ -11,8 +11,11 @@ std::size_t firstNonSpace(const std::string &s) { return s.find_first_not_of(" \
 
 std::string readLine() {
   std::string line;
-  if (!std::getline(std::cin, line))
+  if (!std::getline(std::cin, line)) {
+#ifndef __EMSCRIPTEN__
     std::exit(0);
+#endif
+  }
   return line;
 }
 
