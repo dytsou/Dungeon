@@ -13,76 +13,82 @@
 #include "Home.h"
 #include "Room.h"
 #include "Factory.h"
-//#include "Record.h"
+// #include "Record.h"
 
-#include<stdlib.h>
-#include<stdio.h>
+#include <stdlib.h>
+#include <stdio.h>
 using namespace std;
 
-class Dungeon{
+class Dungeon {
 private:
-    Player* player;
-    Room* room;
-    Home* home;
-    NPC* npc;
-    Monster* monster7;
-    Monster* monster13;
-    Monster* monster16;
-    Monster* monster17;
-    Monster* monster22;
-    Monster* boss;
-    int round;
+  Player *player;
+  Room *room;
+  Home *home;
+  NPC *npc;
+  Monster *monster7;
+  Monster *monster13;
+  Monster *monster16;
+  Monster *monster17;
+  Monster *monster22;
+  Monster *boss;
+  int round;
+  bool ready;
+  int turnRound;
+  int turnTick;
+  int oloTick;
+  bool emptyMsgShown;
+
 public:
-    Dungeon();
+  Dungeon();
 
-    Room* getRoom(int);
+  Room *getRoom(int);
 
-    Room* getHome();
+  Room *getHome();
 
-    Player* getPlayer();
+  Player *getPlayer();
 
-    /* Create a new player, and give him/her basic status */
-    void createPlayer();
+  /* Create a new player, and give him/her basic status */
+  void createPlayer();
 
-    void setMember();
+  void setMember();
 
-    /* Create a map, which include several different rooms */
-    void createMap();
+  /* Create a map, which include several different rooms */
+  void createMap();
 
-    void printTitle();
+  void printTitle();
 
-    void printMap();
-    void printMoveMap();
+  void printMap();
+  void printMoveMap();
 
-    char fight(Player*, Monster*);
+  char fight(Player *, Monster *);
 
-    /* Deal with player's moving action */
-    void handleMovement();
+  /* Deal with player's moving action */
+  void handleMovement();
 
-    /* Deal with player's interaction with objects in that room */
-    void handleEvent();
+  /* Deal with player's interaction with objects in that room */
+  void handleEvent();
 
+  /* Deal with all game initial setting       */
+  /* Including create player, create map etc  */
+  void startGame();
 
-    /* Deal with all game initial setting       */
-    /* Including create player, create map etc  */
-    void startGame();
+  /* Check whether the to end the game*/
+  bool checkGameLogic();
 
-    /* Check whether the to end the game*/
-    bool checkGameLogic();
+  /*he/she dead */
+  bool isAlive();
 
-    /*he/she dead */
-    bool isAlive();
+  /* Deal with the whole game process */
+  void runDungeon();
 
-    /* Deal with the whole game process */
-    void runDungeon();
+  void resetRound();
+  int getRound();
 
-    void resetRound();
-    int getRound();
+  void homeEvent();
 
-    void homeEvent();
-
-
+  bool isReady() const;
+  std::string saveState();
+  bool loadState(const std::string &);
 };
-
 
 #endif // DUNGEON_H_INCLUDED

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dungeon</title>
+<style>
+  :root { color-scheme: dark; }
+  [hidden] { display: none !important; }
+  html, body { height: 100%; margin: 0; background: #000; color: #d4d4d4; }
+  body {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    padding: 12px 16px;
+    padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  }
+  #screen {
+    flex: 1;
+    min-height: 0;
+    margin: 0;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+    cursor: text;
+    font: 15px/1.35 ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  #caret {
+    display: inline-block;
+    width: 0.6em;
+    background: #d4d4d4;
+    animation: blink 1s steps(1) infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+  #sink {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    border: 0;
+    padding: 0;
+    font-size: 16px;
+  }
+  #footer {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 8px;
+    border-top: 1px solid #333;
+  }
+  button {
+    background: #000;
+    color: #d4d4d4;
+    border: 1px solid #555;
+    padding: 8px 12px;
+    font: inherit;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<pre id="screen"><span id="out"></span><span id="typed"></span><span id="caret" hidden>&nbsp;</span></pre>
+<textarea id="sink" rows="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Game input"></textarea>
+<div id="footer">
+  <button id="restart" type="button">Restart</button>
+</div>
+<script src="dungeon.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

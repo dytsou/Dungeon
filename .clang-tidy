@@ -1,0 +1,10 @@
+Checks: >
+  bugprone-*,
+  clang-analyzer-*,
+  performance-*,
+  readability-misleading-indentation,
+  readability-simplify-boolean-expr,
+  -bugprone-easily-swappable-parameters,
+  -bugprone-pointer-arithmetic-on-polymorphic-object,
+  -performance-avoid-endl
+HeaderFilterRegex: 'src/.*'
