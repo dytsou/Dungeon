@@ -1,6 +1,7 @@
 #include "Object.h"
 #include "Dungeon.h"
 #include "Home.h"
+#include "Console.h"
 #include <iostream>
 using namespace std;
 
@@ -8,12 +9,12 @@ int main()
 {
     Dungeon p;
     p.startGame();
-    system("pause");
+    pauseScreen();
     while(true){
         p.runDungeon();
         if(p.checkGameLogic()) break;
     }
-    system("cls");
+    clearScreen();
     if(p.isAlive()){
         cout << "Congradulations!!" <<endl;
         cout << "You spent " << p.getRound() << " rounds to get out of Dungeon." << endl;
