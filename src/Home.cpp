@@ -1,4 +1,5 @@
 #include"Home.h"
+#include "Console.h"
 
 Home::Home(){
 
@@ -31,7 +32,7 @@ char Home::response(Player* player, bool askCopper){
         cout << "Input:";
         cin >> factoryOp;
     char inFactoryOP;
-        system("cls");
+        clearScreen();
         cout << "Player: " << player->getName() << "  Career: Lv." << player->getLv() << " " << player->getTag() << endl;
         cout << "Health: " << player->getHealth() << "/" << player->getMaxHealth();
         if(player->getTag() != "Villager") cout << "  Money: " << player->getMoney();

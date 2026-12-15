@@ -32,6 +32,13 @@ $(TARGET): $(OBJS)
 	$(CC) $(CFLAGS) $^ -o $@
 
 # Clean up object files, the target executable, and the object files directory
+# (Windows sets OS=Windows_NT; use cmd builtins there, POSIX tools elsewhere)
+ifeq ($(OS),Windows_NT)
 clean:
 	del /Q $(OBJ_DIR)\*.o
 	rmdir $(OBJ_DIR)
+else
+clean:
+	rm -f $(OBJ_DIR)/*.o
+	rmdir $(OBJ_DIR)
+endif
